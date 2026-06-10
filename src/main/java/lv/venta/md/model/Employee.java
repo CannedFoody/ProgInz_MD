@@ -44,7 +44,6 @@ public class Employee {
 
     @Column(name = "status")
     @NotNull
-    @NotEmpty
     @Enumerated(EnumType.STRING)
     private EmployeeStatus status;
 

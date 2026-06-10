@@ -31,19 +31,16 @@ public class Card {
     private String cvv;
 
     @Column(name = "expiryDate")
-    @NotEmpty
     @NotNull
-    @Future
+//    @Future
     private Date expiry_date;
 
     @Column(name = "active")
-    @NotEmpty
     @NotNull
     private boolean active;
 
     @OneToOne
     @NotNull
-    @NotEmpty
     @JoinColumn(name = "bankId")
     private BankAccount b_id;
 

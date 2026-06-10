@@ -28,13 +28,11 @@ public class BankAccount {
     private String iban;
 
     @Column(name = "active")
-    @NotEmpty
     @NotNull
     private boolean active;
 
     @ManyToOne
     @NotNull
-    @NotEmpty
     @JoinColumn(name = "clientId")
     private Client c_id;
 

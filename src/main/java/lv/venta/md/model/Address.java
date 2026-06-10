@@ -30,7 +30,6 @@ public class Address {
     private String street_house_title;
 
     @NotNull
-    @NotEmpty
     @Column(name = "city")
     @Enumerated(EnumType.STRING)
     private AddressCity city;

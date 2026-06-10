@@ -20,7 +20,6 @@ public class AutomaticTransaction {
     private long transactionId;
 
     @Column(name = "schedule_type")
-    @NotEmpty
     @NotNull
     @Enumerated(value = EnumType.STRING)
     @Setter
@@ -35,13 +34,11 @@ public class AutomaticTransaction {
 
     @Column(name = "dateTime")
 //    Not sure wether to put Past or Future here.
-    @NotEmpty
     @NotNull
     @Setter
     private LocalDateTime date_time;
 
     @Column(name = "next_payement_date")
-    @NotEmpty
     @NotNull
     private LocalDateTime next_payment_date;
 
@@ -72,27 +69,25 @@ public class AutomaticTransaction {
     @NotNull
     @NotEmpty
     @Setter
-    @Pattern(regexp = "^[A-Ža-ž0-9.,()!?-_+=[:space:]]{1,20}$")
+    @Pattern(regexp = "^[A-Ža-ž0-9.,()!?-_+=\s]{1,20}$")
     private String title;
 
     @Column(name = "description")
     @NotNull
     @NotEmpty
     @Setter
-    @Pattern(regexp = "^[A-Ža-ž0-9.,()!?-_+=[:space:]]{1,40}$")
+    @Pattern(regexp = "^[A-Ža-ž0-9.,()!?-_+=\s]{1,40}$")
     private String description;
 
     @OneToOne
     @NotNull
-    @NotEmpty
-    @JoinColumn(name = "bankId")
+    @JoinColumn(name = "sender_id")
     @Setter
     private BankAccount sender_id;
 
     @OneToOne
     @NotNull
-    @NotEmpty
-    @JoinColumn(name = "bankId")
+    @JoinColumn(name = "receiver_id")
     @Setter
     private BankAccount receiver_id;
 

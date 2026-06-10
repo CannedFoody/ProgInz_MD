@@ -26,26 +26,23 @@ public class Transaction {
 
     @Column(name = "dateTime")
 //    Not sure wether to put Past or Future here.
-    @NotEmpty
     @NotNull
     private LocalDateTime date_time;
 
     @Column(name = "description")
     @NotNull
     @NotEmpty
-    @Pattern(regexp = "^[A-Ža-ž0-9.,()!?-_+=[:space:]]{1,40}$")
+    @Pattern(regexp = "^[A-Ža-ž0-9.,()!?-_+=\s]{1,40}$")
     private String description;
 
     @OneToOne
     @NotNull
-    @NotEmpty
-    @JoinColumn(name = "bankId")
+    @JoinColumn(name = "sender_id")
     private BankAccount sender_id;
 
     @OneToOne
     @NotNull
-    @NotEmpty
-    @JoinColumn(name = "bankId")
+    @JoinColumn(name = "receiver_id")
     private BankAccount receiver_id;
 
     public Transaction(float amount, LocalDateTime date_time, String description, BankAccount sender_id, BankAccount receiver_id){

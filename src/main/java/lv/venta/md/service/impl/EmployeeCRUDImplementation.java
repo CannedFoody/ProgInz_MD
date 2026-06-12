@@ -55,9 +55,9 @@ public class EmployeeCRUDImplementation implements IEmployeeCRUDService {
         ArrayList<LargeTransaction> l_transactions = (ArrayList<LargeTransaction>) l_transaction_repo.findAll();
         for(LargeTransaction l_trans : l_transactions){
 //            This is really weird, gotta fix later. Todo
-            if(l_trans.getEmployeeId().getEmployeeId() == employee_id){
-                l_transaction_repo.delete(l_trans);
-            }
+//            if(l_trans.getEmployeeId().getEmployeeId() == employee_id){
+//                l_transaction_repo.delete(l_trans);
+//            }
         }
 
         employee_repo.deleteById(employee_id);

@@ -66,15 +66,15 @@ public class MdApplication {
 
                 transaction_repo.saveAll(Arrays.asList(t1, t2, t3));
 
-                AutomaticTransaction at1 = new AutomaticTransaction(TransactionScheduling.Daily, 10, LocalDateTime.now(), "Daily wage", "Heres your daily wage", b1, b3);
-                AutomaticTransaction at2 = new AutomaticTransaction(TransactionScheduling.Monthly, 750, LocalDateTime.now(), "Monthly wage", "Heres your monthly wage", b2, b1);
-                AutomaticTransaction at3 = new AutomaticTransaction(TransactionScheduling.Seasonally, 800, LocalDateTime.now(), "Bonus", "Heres your seasonal bonus", b3, b2);
+                AutomaticTransaction at1 = new AutomaticTransaction(10, LocalDateTime.now(), "Heres your daily wage", b1, b3, TransactionScheduling.Daily, "Daily wage");
+                AutomaticTransaction at2 = new AutomaticTransaction( 750, LocalDateTime.now(), "Heres your monthly wage", b2, b1, TransactionScheduling.Monthly, "Monthly wage");
+                AutomaticTransaction at3 = new AutomaticTransaction( 800, LocalDateTime.now(), "Heres your seasonal bonus", b3, b2, TransactionScheduling.Seasonally, "Bonus");
 
                 a_transaction_repo.saveAll(Arrays.asList(at1, at2, at3));
 
-                LargeTransaction lt1 = new LargeTransaction(10000, true, LocalDateTime.now(), "Some spending money", e1, b1, b3);
-                LargeTransaction lt2 = new LargeTransaction(5000, false, LocalDateTime.of(2025, 2, 20, 20, 10, 50), "Testing ", e3, b3, b2);
-                LargeTransaction lt3 = new LargeTransaction(500000, true, LocalDateTime.now(), "To start a new company", e2, b2, b1);
+                LargeTransaction lt1 = new LargeTransaction(10000, LocalDateTime.now(), "Some spending money", b1, b3, e1, true);
+                LargeTransaction lt2 = new LargeTransaction(5000, LocalDateTime.of(2025, 2, 20, 20, 10, 50), "Testing ", b3, b2, e3, false);
+                LargeTransaction lt3 = new LargeTransaction(500000, LocalDateTime.now(), "To start a new company", b2, b1, e2, true);
 
                 l_transaction_repo.saveAll(Arrays.asList(lt1, lt2, lt3));
             }

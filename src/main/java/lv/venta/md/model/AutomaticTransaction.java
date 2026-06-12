@@ -9,34 +9,21 @@ import java.time.LocalDateTime;
 
 @Getter
 @NoArgsConstructor
-@ToString
+@ToString(callSuper = true)
 @Table
 @Entity
-public class AutomaticTransaction {
-    @Id
-    @Column(name = "transactionId")
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Setter(value = AccessLevel.NONE)
-    private long transactionId;
-
+public class AutomaticTransaction extends BaseTransaction{
     @Column(name = "schedule_type")
     @NotNull
     @Enumerated(value = EnumType.STRING)
     @Setter
     private TransactionScheduling schedule_type;
 
-    @Column(name = "amount")
-    @Min(1)
+    @Override
     @Max(1000)
-    @Setter
-    private float amount;
-
-
-    @Column(name = "dateTime")
-//    Not sure wether to put Past or Future here.
-    @NotNull
-    @Setter
-    private LocalDateTime date_time;
+    public float getAmount(){
+        return super.getAmount();
+    }
 
     @Column(name = "next_payement_date")
     @NotNull
@@ -45,22 +32,22 @@ public class AutomaticTransaction {
     public void setNext_payment_date(){
         switch (getSchedule_type()){
             case Daily:
-                this.next_payment_date = getDate_time().plusDays(1);
+                this.next_payment_date = super.getDate_time().plusDays(1);
                 break;
             case Weekly:
-                this.next_payment_date = getDate_time().plusWeeks(1);
+                this.next_payment_date = super.getDate_time().plusWeeks(1);
                 break;
             case Monthly:
-                this.next_payment_date = getDate_time().plusMonths(1);
+                this.next_payment_date = super.getDate_time().plusMonths(1);
                 break;
             case BiMonthly:
-                this.next_payment_date = getDate_time().plusMonths(2);
+                this.next_payment_date = super.getDate_time().plusMonths(2);
                 break;
             case Seasonally:
-                this.next_payment_date = getDate_time().plusMonths(3);
+                this.next_payment_date = super.getDate_time().plusMonths(3);
                 break;
             case Yearly:
-                this.next_payment_date = getDate_time().plusYears(1);
+                this.next_payment_date = super.getDate_time().plusYears(1);
                 break;
         }
     }
@@ -72,33 +59,10 @@ public class AutomaticTransaction {
     @Pattern(regexp = "^[A-Ža-ž0-9.,()!?-_+=\s]{1,20}$")
     private String title;
 
-    @Column(name = "description")
-    @NotNull
-    @NotEmpty
-    @Setter
-    @Pattern(regexp = "^[A-Ža-ž0-9.,()!?-_+=\s]{1,40}$")
-    private String description;
-
-    @OneToOne
-    @NotNull
-    @JoinColumn(name = "sender_id")
-    @Setter
-    private BankAccount sender_id;
-
-    @OneToOne
-    @NotNull
-    @JoinColumn(name = "receiver_id")
-    @Setter
-    private BankAccount receiver_id;
-
-    public AutomaticTransaction(TransactionScheduling schedule_type, float amount, LocalDateTime date_time, String title, String description, BankAccount sender_id, BankAccount receiver_id){
+    public AutomaticTransaction(float amount, LocalDateTime date_time, String description, BankAccount sender_id, BankAccount receiver_id, TransactionScheduling schedule_type, String title){
+        super(amount, date_time, description, sender_id, receiver_id);
         setSchedule_type(schedule_type);
-        setAmount(amount);
-        setDate_time(date_time);
         setTitle(title);
-        setDescription(description);
-        setSender_id(sender_id);
-        setReceiver_id(receiver_id);
         setNext_payment_date();
     }
 }

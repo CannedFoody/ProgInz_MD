@@ -26,6 +26,7 @@ public class LargeTransaction extends BaseTransaction{
 
     @OneToOne
     @JoinColumn(name = "employeeId")
+    @NotNull
     private Employee employee_id;
 
     public LargeTransaction(float amount, LocalDateTime date_time, String description, BankAccount sender_id, BankAccount receiver_id, Employee employee_id, boolean is_accepted){

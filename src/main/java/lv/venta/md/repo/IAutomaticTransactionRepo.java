@@ -1,4 +1,4 @@
-package lv.venta.md.Repo;
+package lv.venta.md.repo;
 
 import lv.venta.md.model.AutomaticTransaction;
 import org.springframework.data.repository.CrudRepository;

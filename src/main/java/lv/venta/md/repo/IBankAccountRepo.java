@@ -1,4 +1,4 @@
-package lv.venta.md.Repo;
+package lv.venta.md.repo;
 
 import lv.venta.md.model.BankAccount;
 import org.springframework.data.repository.CrudRepository;

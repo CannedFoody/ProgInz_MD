@@ -1,6 +1,6 @@
 package lv.venta.md.service.impl;
 
-import lv.venta.md.Repo.*;
+import lv.venta.md.repo.*;
 import lv.venta.md.model.*;
 import lv.venta.md.model.Enums.*;
 
@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 
 @Service
@@ -333,6 +332,18 @@ public class BankAppServiceImplementation implements IBankAppService {
         }
 
         l_transaction_repo.save(new_transaction);
+     }
+
+     public LargeTransaction find_large_transaction_by_id(long large_transaction_id) throws Exception{
+        if(large_transaction_id < 1){
+            throw new Exception("Incorrect ID passed...");
+        }
+
+        if(l_transaction_repo.count() == 0){
+            throw new Exception("No large transactions exist...");
+        }
+
+        return l_transaction_repo.findById(large_transaction_id).get();
      }
 
     private BankAccount find_client_bank_account(Client client) throws Exception{

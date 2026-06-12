@@ -1,6 +1,6 @@
 package lv.venta.md;
 
-import lv.venta.md.Repo.*;
+import lv.venta.md.repo.*;
 import lv.venta.md.model.*;
 import lv.venta.md.model.Enums.AddressCity;
 import lv.venta.md.model.Enums.EmployeeStatus;

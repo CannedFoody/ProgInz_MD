@@ -1,0 +1,29 @@
+<html xmlns:th="http://www.thymeleaf.org" >
+<body>
+<h1>Add a new employee:</h1>
+<form method="post" th:object="${package}" th:action="@{/employee/crud/add}"  >
+
+    <p>Their approval limit</p>
+    <input type="text" th:field="*{approval_limit}"/>
+    <p th:if="${#fields.hasErrors('approval_limit')}"  th:errors="*{approval_limit}"  ></p>
+
+    <p>Their name</p>
+    <input type="text" th:field="*{name}"/>
+    <p th:if="${#fields.hasErrors('name')}"  th:errors="*{name}"  ></p>
+    <p>Their person code</p>
+    <input type="text" th:field="*{person_code}"/>
+    <p th:if="${#fields.hasErrors('person_code')}"  th:errors="*{person_code}"  ></p>
+    <p>Their surname</p>
+    <input type="text" th:field="*{surname}"/>
+    <p th:if="${#fields.hasErrors('surname')}"  th:errors="*{surname}"  ></p>
+    <p>Their status</p>
+    <p>Their status</p>
+    <select th:field="*{status}">
+        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+    </select>
+
+    <button type="submit" >Add</button>
+</form>
+
+</body>
+</html>

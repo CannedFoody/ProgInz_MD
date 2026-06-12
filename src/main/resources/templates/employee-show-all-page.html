@@ -1,0 +1,34 @@
+<html xmlns:th="http://www.thymeleaf.org" >
+
+<body>
+
+<h1>Employees:</h1>
+<h2 th:text="${info}"  ></h2>
+<table border="1px">
+    <tr>
+        <td>Approval Limit</td>
+        <td>ID</td>
+        <td>Name</td>
+        <td>Person code</td>
+        <td>Surname</td>
+        <td>Status</td>
+    </tr>
+    <th:block th:each="prod : ${package}">
+        <tr>
+            <td th:text="${prod.approval_limit}" ></td>
+            <td th:text="${prod.employeeId}" ></td>
+            <td th:text="${prod.name}" ></td>
+            <td th:text="${prod.person_code}" ></td>
+            <td th:text="${prod.surname}" ></td>
+            <td th:text="${prod.status}" ></td>
+        </tr>
+    </th:block>
+</table>
+
+
+
+</body>
+
+
+
+</html>

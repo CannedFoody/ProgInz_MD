@@ -29,4 +29,7 @@ public interface IBankAppService {
     public abstract void insert_new_automatic_transaction_for_client(Client client, TransactionScheduling schedule_type, BaseTransaction transaction, BankAccount receiver_id, String title) throws Exception;
 
     public abstract void insert_new_large_transaction_for_client(Client client, Employee employee, BaseTransaction transaction, BankAccount receiver_id) throws Exception;
+
+    public abstract LargeTransaction find_large_transaction_by_id(long large_transaction_id) throws Exception;
+
 }

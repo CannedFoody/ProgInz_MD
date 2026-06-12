@@ -1,7 +1,7 @@
 package lv.venta.md.service.impl;
 
-import lv.venta.md.Repo.IEmployeeRepo;
-import lv.venta.md.Repo.ILargeTransactionRepo;
+import lv.venta.md.repo.IEmployeeRepo;
+import lv.venta.md.repo.ILargeTransactionRepo;
 import lv.venta.md.model.Employee;
 import lv.venta.md.model.Enums.EmployeeStatus;
 import lv.venta.md.model.LargeTransaction;

@@ -1,0 +1,22 @@
+<html xmlns:th="http://www.thymeleaf.org" >
+
+<body>
+
+<h1>Employees:</h1>
+<table border="1px">
+    <tr>
+        <td>ID</td>
+        <td>Name</td>
+        <td>Surname</td>
+        <td>City</td>
+    </tr>
+    <th:block th:each="prod : ${package}">
+        <tr>
+            <td th:text="${prod.clientId}" ></td>
+            <td th:text="${prod.name}" ></td>
+            <td th:text="${prod.surname}" ></td>
+            <td th:text="${prod.getA_id().getCity().toString()}" ></td>
+        </tr>
+    </th:block>
+</table>
+</body>

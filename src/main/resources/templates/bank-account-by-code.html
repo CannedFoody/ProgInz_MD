@@ -1,0 +1,24 @@
+<html xmlns:th="http://www.thymeleaf.org" >
+
+<body>
+
+<h1>Bank account by client code:</h1>
+<table border="1px">
+    <tr>
+        <td>ID</td>
+        <td>Client ID</td>
+        <td>IBAN</td>
+        <td>Balance</td>
+        <td>Active</td>
+    </tr>
+    <th:block th:each="prod : ${package}">
+        <tr>
+            <td th:text="${prod.bank_id}" ></td>
+            <td th:text="${prod.c_id.getClientId()}" ></td>
+            <td th:text="${prod.iban}" ></td>
+            <td th:text="${prod.balance}" ></td>
+            <td th:text="${prod.active}" ></td>
+        </tr>
+    </th:block>
+</table>
+</body>

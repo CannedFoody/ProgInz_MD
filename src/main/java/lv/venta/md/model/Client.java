@@ -70,4 +70,6 @@ public class Client {
         setA_id(a_id);
         setClient_code();
     }
+
+
 }

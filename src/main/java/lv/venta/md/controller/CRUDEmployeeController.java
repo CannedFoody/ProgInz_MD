@@ -90,6 +90,7 @@ public class CRUDEmployeeController {
     public String post_update_employee(@PathVariable(name = "id") long id, Model model){
         try{
             model.addAttribute("package", employee_imp.select_employee_by_id(id));
+            model.addAttribute("statuses", EmployeeStatus.values());
             return "employee-update-page";
         }
         catch (Exception e){
